@@ -1,0 +1,9 @@
+ARG DOCKER_IMAGE_VSN
+ARG DOCKER_IMAGE_WORK_DIR
+
+FROM $DOCKER_IMAGE_VSN AS dev
+WORKDIR $DOCKER_IMAGE_WORK_DIR
+
+RUN apk add --no-cache build-base bash git
+CMD ["npm", "run", "dev"]
+

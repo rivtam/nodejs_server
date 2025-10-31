@@ -1,0 +1,238 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "AtlasCyberSource"
+  },
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+
+  "paths": {
+    "/api/v1/health": {
+      "x-swagger-router-controller": "system",
+      "get": {
+        "operationId": "health",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/HealthResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/nfc": {
+      "x-swagger-router-controller": "payments",
+      "post": {
+        "operationId": "nfc_payment",
+        "security": [],
+        "parameters": [
+          {
+            "name": "payment",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Payments"
+            }
+          }
+        ],
+        "responses": { "$ref": "#/definitions/StandardResponses" }
+      }
+    },
+    "/api/v1/payments/void": {
+      "x-swagger-router-controller": "payments",
+      "post": {
+        "operationId": "nfc_payment_void",
+        "security": [],
+        "parameters": [
+          {
+            "name": "payment",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Payments"
+            }
+          }
+        ],
+        "responses": { "$ref": "#/definitions/StandardResponses" }
+      }
+    },
+    "/api/v1/pre-auth": {
+      "x-swagger-router-controller": "payments_pre_auth",
+      "post": {
+        "operationId": "handle_pre_auth",
+        "security": [],
+        "parameters": [
+          {
+            "name": "pre_auth",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PreAuth"
+            }
+          }
+        ],
+        "responses": { "$ref": "#/definitions/StandardResponses" }
+      }
+    }
+  },
+  "responses": {
+    "BadRequest": {
+      "description": "Bad Request",
+      "schema": {
+        "$ref": "#/definitions/Standard"
+      }
+    },
+    "Unauthorized": {
+      "description": "Unauthorized",
+      "schema": {
+        "$ref": "#/definitions/Standard"
+      }
+    },
+    "Forbidden": {
+      "description": "Forbidden",
+      "schema": {
+        "$ref": "#/definitions/Standard"
+      }
+    },
+    "ServerError": {
+      "description": "Internal Server Error",
+      "schema": {
+        "$ref": "#/definitions/Standard"
+      }
+    },
+    "PaymentsResponse": {
+      "required": ["status", "headers", "data"],
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "headers": {
+          "type": "object",
+          "properties": {
+            "server": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "content-type": {
+              "type": "string"
+            },
+            "content-length": {
+              "type": "string"
+            },
+            "connection": {
+              "type": "string"
+            },
+            "expires": {
+              "type": "string"
+            },
+            "cache-control": {
+              "type": "string"
+            }
+          }
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "meta": {
+              "type": "object",
+              "properties": {
+                "rrn": {
+                  "type": "string"
+                }
+              }
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "StandardResponses": {
+      "properties": {
+        "200": { "$ref": "#/responses/PaymentsResponse" },
+        "400": { "$ref": "#/responses/BadRequest" },
+        "401": { "$ref": "#/responses/Unauthorized" },
+        "403": { "$ref": "#/responses/Forbidden" },
+        "500": { "$ref": "#/responses/ServerError" }
+      }
+    },
+    "PreAuth": {
+      "required": ["pre_auth_action", "merchant", "payment_api_log", "pre_auth_request"],
+      "properties": {
+        "pre_auth_action": {
+          "type": "string"
+        },
+        "merchant": {
+          "type": "Object"
+        },
+        "tlv": {
+          "type": "Object"
+        },
+        "payment_api_log": {
+          "type": "Object"
+        },
+        "pre_auth_request": {
+          "type": "Object"
+        }
+      }
+    },
+    "Payments": {
+      "required": ["merchant", "payment_api_log"],
+      "properties": {
+        "pin": {
+          "type": "string"
+        },
+        "merchant": {
+          "type": "Object"
+        },
+        "tlv": {
+          "type": "Object"
+        },
+        "payment_api_log": {
+          "type": "Object"
+        },
+        "original_payment_log": {
+          "type": "Object"
+        }
+      }
+    },
+    "Standard": {
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "HealthResponse": {
+      "required": ["status", "uptime"],
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "uptime": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

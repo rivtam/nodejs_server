@@ -1,0 +1,38 @@
+53f0c3103e5b4d83980650c1efa855e0wizzit_pay=# select * from payment_tx_log  where rrn = 'C04E441C81DF';
+-[ RECORD 1 ]-------+------------------------------------------------------------------------------------------------------------------
+payment_tx_log_id   | 70c762c0-2bdc-11f0-80e0-e10f07e152ed
+payment_tx_type_id  | 0
+payment_provider_id | 8
+reversed_tx_log_id  | 
+rrn                 | C04E441C81DF
+stan                | 240230
+bin_id              | 480058
+pan_id              | 4451
+device_id           | 70F19858B2297CB0002A823EEF3F36B3DA017E423096054EFC8D0CED0BC7922B85891F077CDF89681BA0E3075CF6021B104D450B43098C62
+merchant_code       | 008000011via
+terminal_id         | 14015295
+currency_code       | 0978
+amount              | 140
+auth_code           | 479010
+result_code         | 00
+description         | SUCCESS
+completed           | t
+active              | t
+created_at          | 2025-05-08 07:17:03.340921+00
+updated_at          | 2025-05-08 07:17:03.340921+00
+merchant_id         | 5cf7d710-9dc1-11ef-853e-4134cf24a51e
+reversed            | f
+profile_id          | 
+payment_tx_ref      | 7466886237136003004881
+meta                | {"aid": "A0000000031010", "bin_id": "480058", "pan_id": "4451", "client_ref": "53f0c3103e5b4d83980650c1efa855e0"}
+additional_amount   | 0
+
+wizzit_pay=# select * from cyber_source_tx_log where rrn = 'C04E441C81DF';
+-[ RECORD 1 ]+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id           | 8660462
+trx_type     | payment
+rrn          | C04E441C81DF
+request_on   | 2025-05-08 07:17:03+00
+response_on  | 2025-05-08 07:17:04.414473+00
+request_obj  | {"orderInformation": {"amountDetails": {"currency": "EUR", "totalAmount": "1.40"}}, "paymentInformation": {"card": {"type": "001"}, "reconciliationId": "53f0c3103e5b4d83980650c1efa855e0"}, "merchantInformation": {"transactionLocalDateTime": "20250508071703"}, "processingInformation": {"capture": true, "commerceIndicator": "retail"}, "pointOfSaleInformation": {"emv": {"tags": "820200408407A0000000031010950500000000009F33030060C09F02060000000001409F03060000000000009F1A0207249C01005F2A0209789A032505089F3704885CAD149F3501219F34031F03029F26084D230916B36BF0C09F360204E29F6E04238C00809F10201F436342A00000000000000000053036000000000000000000000000000000005F3401009F270180", "cardSequenceNumber": "00"}, "catLevel": 6, "entryMode": "contactless", "trackData": ";480058******4451", "terminalId": "14015295", "terminalCapability": 5, "terminalPinCapability": 9}, "clientReferenceInformation": {"code": "53f0c3103e5b4d83980650c1efa855e0", "partner": {"thirdPartyCertificationNumber": "wizun8820253"}, "transactionId": "C04E441C81DF"}}
+response_obj | {"id": "7466886237136003004881", "_links": {"self": {"href": "/pts/v2/payments/7466886237136003004881", "method": "GET"}, "void": {"href": "/pts/v2/payments/7466886237136003004881/voids", "method": "POST"}}, "status": "AUTHORIZED", "submitTimeUtc": "2025-05-08T07:17:04Z", "orderInformation": {"amountDetails": {"currency": "EUR", "totalAmount": "1.40", "authorizedAmount": "1.40"}}, "reconciliationId": "7466886237136003004881", "tokenInformation": {"additionalInformation": "0"}, "paymentInformation": {"card": {"type": "001", "suffix": "9640"}, "tokenizedCard": {"type": "001", "requestorId": "40010043095", "assuranceMethod": "12"}, "accountFeatures": {"group": "0", "category": "F", "accountStatus": "N"}}, "processorInformation": {"avs": {"code": "2"}, "approvalCode": "479010", "responseCode": "00", "transactionId": "465128262231181", "networkTransactionId": "465128262231181", "systemTraceAuditNumber": "447508", "retrievalReferenceNumber": "512807447508", "paymentAccountReferenceNumber": "V0010013020178288673766688102"}, "paymentAccountInformation": {"card": {"type": "001"}}, "clientReferenceInformation": {"code": "53f0c3103e5b4d83980650c1efa855e0", "transactionId": "C04E441C81DF"}}
